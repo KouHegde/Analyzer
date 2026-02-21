@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agent Analyzer Report - mock_agent.py</title>
+    <!-- Tailwind CSS for sleek styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js for graphs -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #0f172a; color: #f8fafc; }
+        .glass-panel { background: rgba(30, 41, 59, 0.7); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 1rem; }
+        .severity-CRITICAL { color: #f87171; border-color: #f87171; }
+        .severity-HIGH { color: #fb923c; border-color: #fb923c; }
+        .severity-MEDIUM { color: #facc15; border-color: #facc15; }
+        .severity-LOW { color: #60a5fa; border-color: #60a5fa; }
+        .severity-INFO { color: #94a3b8; border-color: #94a3b8; }
+    </style>
+</head>
+<body class="p-8">
+    <div class="max-w-6xl mx-auto space-y-8">
+        <!-- Header -->
+        <header class="glass-panel p-8 text-center">
+            <h1 class="text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-emerald-400">
+                Agent Analysis Report
+            </h1>
+            <p class="mt-2 text-slate-300">Target: <span class="font-mono bg-slate-800 px-2 py-1 rounded">mock_agent.py</span></p>
+            <p class="text-sm text-slate-400 mt-1">Generated at: 2026-02-21T13:40:03.597813+00:00</p>
+        </header>
+
+        <!-- Dashboard Widgets -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <!-- Findings Summary Chart -->
+            <div class="glass-panel p-6 flex flex-col items-center">
+                <h2 class="text-xl font-semibold mb-4">Findings Overview</h2>
+                <div class="w-64 h-64">
+                    <canvas id="findingsChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Profiling Stats (if available) -->
+            <div class="glass-panel p-6">
+                <h2 class="text-xl font-semibold mb-4 text-emerald-400">Runtime Profiling</h2>
+                
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center p-4 bg-slate-800 rounded-lg">
+                            <span class="text-slate-400">Execution Time</span>
+                            <span class="text-2xl font-mono">1.24s</span>
+                        </div>
+                        <div class="flex justify-between items-center p-4 bg-slate-800 rounded-lg">
+                            <span class="text-slate-400">Max Memory (RSS)</span>
+                            <span class="text-2xl font-mono text-blue-400">42.30 MB</span>
+                        </div>
+                        <div class="flex justify-between items-center p-4 bg-slate-800 rounded-lg">
+                            <span class="text-slate-400">Avg CPU Usage</span>
+                            <span class="text-2xl font-mono text-purple-400">0.40%</span>
+                        </div>
+                    </div>
+                
+            </div>
+        </div>
+
+        <!-- Detailed Findings -->
+        <div class="glass-panel p-6">
+            <h2 class="text-2xl font-semibold mb-6 border-b border-slate-700 pb-2">Detailed Findings</h2>
+            
+            
+            
+                <div class="space-y-4">
+                    
+                    <div class="p-4 border-l-4 rounded bg-slate-800/50 severity-MEDIUM">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <span class="text-xs font-bold px-2 py-1 rounded bg-slate-700 text-slate-200 mr-2">B307</span>
+                                <span class="font-semibold">MEDIUM</span>
+                            </div>
+                            
+                            <span class="text-sm font-mono text-slate-400">./mock_agent.py:12</span>
+                            
+                        </div>
+                        <p class="mt-2 text-slate-300">Use of possibly insecure function - consider using safer ast.literal_eval.</p>
+                        
+                    </div>
+                    
+                    <div class="p-4 border-l-4 rounded bg-slate-800/50 severity-HIGH">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <span class="text-xs font-bold px-2 py-1 rounded bg-slate-700 text-slate-200 mr-2">LEAK_001</span>
+                                <span class="font-semibold">HIGH</span>
+                            </div>
+                            
+                            <span class="text-sm font-mono text-slate-400">mock_agent.py:7</span>
+                            
+                        </div>
+                        <p class="mt-2 text-slate-300">Potential Generic_Secret_or_API_Key leak detected</p>
+                        
+                        <p class="mt-1 text-sm"><span class="text-slate-500">Pattern:</span> <code class="bg-slate-900 px-1 rounded">Generic_Secret_or_API_Key</code></p>
+                        
+                    </div>
+                    
+                    <div class="p-4 border-l-4 rounded bg-slate-800/50 severity-HIGH">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <span class="text-xs font-bold px-2 py-1 rounded bg-slate-700 text-slate-200 mr-2">LEAK_001</span>
+                                <span class="font-semibold">HIGH</span>
+                            </div>
+                            
+                            <span class="text-sm font-mono text-slate-400">mock_agent.py:7</span>
+                            
+                        </div>
+                        <p class="mt-2 text-slate-300">Potential OpenAI_Key leak detected</p>
+                        
+                        <p class="mt-1 text-sm"><span class="text-slate-500">Pattern:</span> <code class="bg-slate-900 px-1 rounded">OpenAI_Key</code></p>
+                        
+                    </div>
+                    
+                    <div class="p-4 border-l-4 rounded bg-slate-800/50 severity-HIGH">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <span class="text-xs font-bold px-2 py-1 rounded bg-slate-700 text-slate-200 mr-2">LEAK_001</span>
+                                <span class="font-semibold">HIGH</span>
+                            </div>
+                            
+                            <span class="text-sm font-mono text-slate-400">mock_agent.py:8</span>
+                            
+                        </div>
+                        <p class="mt-2 text-slate-300">Potential AWS_KEY leak detected</p>
+                        
+                        <p class="mt-1 text-sm"><span class="text-slate-500">Pattern:</span> <code class="bg-slate-900 px-1 rounded">AWS_KEY</code></p>
+                        
+                    </div>
+                    
+                    <div class="p-4 border-l-4 rounded bg-slate-800/50 severity-INFO">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <span class="text-xs font-bold px-2 py-1 rounded bg-slate-700 text-slate-200 mr-2">SPEC_MISSING</span>
+                                <span class="font-semibold">INFO</span>
+                            </div>
+                            
+                        </div>
+                        <p class="mt-2 text-slate-300">No specification provided for validation. Skipping spec checks.</p>
+                        
+                    </div>
+                    
+                </div>
+            
+        </div>
+    </div>
+
+    <script>
+        // Init Chart
+        const severitiesData = [0, 3, 1, 0, 1]; // [CRITICAL, HIGH, MEDIUM, LOW, INFO]
+        const ctx = document.getElementById('findingsChart').getContext('2d');
+        
+        new Chart(ctx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Critical', 'High', 'Medium', 'Low', 'Info'],
+                datasets: [{
+                    data: severitiesData,
+                    backgroundColor: [
+                        '#f87171', // red
+                        '#fb923c', // orange
+                        '#facc15', // yellow
+                        '#60a5fa', // blue
+                        '#94a3b8'  // slate
+                    ],
+                    borderWidth: 0,
+                    hoverOffset: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: { color: '#cbd5e1' }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

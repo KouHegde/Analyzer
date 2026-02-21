@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agent Analyzer Report - .</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chart.js for graphs -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Vis-Network for mental map -->
+    <script type="text/javascript" src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #000000;
+            color: #ffffff;
+        }
+
+        .sleek-panel {
+            border: 1px solid #333333;
+            background-color: #0a0a0a;
+            border-radius: 8px;
+        }
+
+        /* Grayscale Severities */
+        .severity-CRITICAL {
+            color: #ffffff;
+            border-color: #ffffff;
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .severity-HIGH {
+            color: #d4d4d4;
+            border-color: #d4d4d4;
+            background-color: rgba(212, 212, 212, 0.1);
+        }
+
+        .severity-MEDIUM {
+            color: #a3a3a3;
+            border-color: #a3a3a3;
+            background-color: rgba(163, 163, 163, 0.1);
+        }
+
+        .severity-LOW {
+            color: #737373;
+            border-color: #737373;
+            background-color: rgba(115, 115, 115, 0.1);
+        }
+
+        .severity-INFO {
+            color: #525252;
+            border-color: #525252;
+            background-color: rgba(82, 82, 82, 0.1);
+        }
+    </style>
+</head>
+
+<body class="p-8">
+    <div class="max-w-6xl mx-auto space-y-8">
+        <!-- Header -->
+        <header class="sleek-panel p-10 text-center">
+            <h1 class="text-4xl font-light tracking-tight mb-2">
+                Agent<span class="font-bold">Analyzer</span> Report
+            </h1>
+            <p class="mt-4 text-gray-400 font-light">Target: <span
+                    class="font-mono bg-black border border-gray-800 px-3 py-1 rounded text-white">.</span></p>
+            <p class="text-xs text-gray-500 mt-2 uppercase tracking-widest">2026-02-21T18:56:34.835835+00:00</p>
+        </header>
+
+        
+        <!-- Mental Map / Data Graph -->
+        <div class="sleek-panel p-8">
+            <h2 class="text-lg font-medium mb-6 uppercase tracking-wider text-gray-300 border-b border-gray-800 pb-4">
+                Mental Map (Object Graph)
+            </h2>
+            <div id="mental-map" class="w-full h-96 border border-gray-800 rounded bg-black"></div>
+        </div>
+        
+
+        <!-- Dashboard Widgets -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <!-- Findings Summary Chart -->
+            <div class="sleek-panel p-8 flex flex-col items-center">
+                <h2 class="text-lg font-medium mb-6 uppercase tracking-wider text-gray-300">Findings Overview</h2>
+                <div class="w-64 h-64">
+                    <canvas id="findingsChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Profiling Stats (if available) -->
+            <div class="sleek-panel p-8">
+                <h2 class="text-lg font-medium mb-6 uppercase tracking-wider text-gray-300">Runtime Profiling</h2>
+                
+                <div class="flex items-center justify-center h-full text-gray-600 italic font-light">
+                    No profiling data available.
+                </div>
+                
+            </div>
+        </div>
+
+        <!-- Detailed Findings -->
+        <div class="sleek-panel p-8">
+            <h2 class="text-lg font-medium mb-6 uppercase tracking-wider text-gray-300 border-b border-gray-800 pb-4">
+                Detailed Findings</h2>
+
+            
+            
+            <div class="space-y-4">
+                
+                <div class="p-5 border-l-2 rounded-r bg-black severity-LOW">
+                    <div class="flex justify-between items-start mb-2">
+                        <div class="flex items-center">
+                            <span
+                                class="text-xs font-bold px-2 py-1 rounded border border-gray-700 bg-black text-gray-300 mr-3">B105</span>
+                            <span class="text-sm font-medium uppercase tracking-wide">LOW</span>
+                        </div>
+                        
+                        <span class="text-xs font-mono text-gray-500">./analyzer/analyzers/data_leak.py:12</span>
+                        
+                    </div>
+                    <p class="text-gray-300 font-light">Possible hardcoded password: '(?i)(api[_-]?key|secret[_-]?key|password|token)[\s:=]+['\"][a-zA-Z0-9_\-\.]{10,}['\"]'</p>
+                    
+                </div>
+                
+                <div class="p-5 border-l-2 rounded-r bg-black severity-LOW">
+                    <div class="flex justify-between items-start mb-2">
+                        <div class="flex items-center">
+                            <span
+                                class="text-xs font-bold px-2 py-1 rounded border border-gray-700 bg-black text-gray-300 mr-3">B110</span>
+                            <span class="text-sm font-medium uppercase tracking-wide">LOW</span>
+                        </div>
+                        
+                        <span class="text-xs font-mono text-gray-500">./analyzer/analyzers/data_leak.py:42</span>
+                        
+                    </div>
+                    <p class="text-gray-300 font-light">Try, Except, Pass detected.</p>
+                    
+                </div>
+                
+                <div class="p-5 border-l-2 rounded-r bg-black severity-LOW">
+                    <div class="flex justify-between items-start mb-2">
+                        <div class="flex items-center">
+                            <span
+                                class="text-xs font-bold px-2 py-1 rounded border border-gray-700 bg-black text-gray-300 mr-3">B110</span>
+                            <span class="text-sm font-medium uppercase tracking-wide">LOW</span>
+                        </div>
+                        
+                        <span class="text-xs font-mono text-gray-500">./analyzer/analyzers/graph_analysis.py:100</span>
+                        
+                    </div>
+                    <p class="text-gray-300 font-light">Try, Except, Pass detected.</p>
+                    
+                </div>
+                
+                <div class="p-5 border-l-2 rounded-r bg-black severity-LOW">
+                    <div class="flex justify-between items-start mb-2">
+                        <div class="flex items-center">
+                            <span
+                                class="text-xs font-bold px-2 py-1 rounded border border-gray-700 bg-black text-gray-300 mr-3">B404</span>
+                            <span class="text-sm font-medium uppercase tracking-wide">LOW</span>
+                        </div>
+                        
+                        <span class="text-xs font-mono text-gray-500">./analyzer/analyzers/static_analysis.py:3</span>
+                        
+                    </div>
+                    <p class="text-gray-300 font-light">Consider possible security implications associated with the subprocess module.</p>
+                    
+                </div>
+                
+                <div class="p-5 border-l-2 rounded-r bg-black severity-LOW">
+                    <div class="flex justify-between items-start mb-2">
+                        <div class="flex items-center">
+                            <span
+                                class="text-xs font-bold px-2 py-1 rounded border border-gray-700 bg-black text-gray-300 mr-3">B110</span>
+                            <span class="text-sm font-medium uppercase tracking-wide">LOW</span>
+                        </div>
+                        
+                        <span class="text-xs font-mono text-gray-500">./analyzer/analyzers/static_analysis.py:36</span>
+                        
+                    </div>
+                    <p class="text-gray-300 font-light">Try, Except, Pass detected.</p>
+                    
+                </div>
+                
+                <div class="p-5 border-l-2 rounded-r bg-black severity-LOW">
+                    <div class="flex justify-between items-start mb-2">
+                        <div class="flex items-center">
+                            <span
+                                class="text-xs font-bold px-2 py-1 rounded border border-gray-700 bg-black text-gray-300 mr-3">B607</span>
+                            <span class="text-sm font-medium uppercase tracking-wide">LOW</span>
+                        </div>
+                        
+                        <span class="text-xs font-mono text-gray-500">./analyzer/analyzers/static_analysis.py:47</span>
+                        
+                    </div>
+                    <p class="text-gray-300 font-light">Starting a process with a partial executable path</p>
+                    
+                </div>
+                
+                <div class="p-5 border-l-2 rounded-r bg-black severity-LOW">
+                    <div class="flex justify-between items-start mb-2">
+                        <div class="flex items-center">
+                            <span
+                                class="text-xs font-bold px-2 py-1 rounded border border-gray-700 bg-black text-gray-300 mr-3">B603</span>
+                            <span class="text-sm font-medium uppercase tracking-wide">LOW</span>
+                        </div>
+                        
+                        <span class="text-xs font-mono text-gray-500">./analyzer/analyzers/static_analysis.py:47</span>
+                        
+                    </div>
+                    <p class="text-gray-300 font-light">subprocess call - check for execution of untrusted input.</p>
+                    
+                </div>
+                
+                <div class="p-5 border-l-2 rounded-r bg-black severity-LOW">
+                    <div class="flex justify-between items-start mb-2">
+                        <div class="flex items-center">
+                            <span
+                                class="text-xs font-bold px-2 py-1 rounded border border-gray-700 bg-black text-gray-300 mr-3">B404</span>
+                            <span class="text-sm font-medium uppercase tracking-wide">LOW</span>
+                        </div>
+                        
+                        <span class="text-xs font-mono text-gray-500">./analyzer/cli.py:12</span>
+                        
+                    </div>
+                    <p class="text-gray-300 font-light">Consider possible security implications associated with the subprocess module.</p>
+                    
+                </div>
+                
+                <div class="p-5 border-l-2 rounded-r bg-black severity-LOW">
+                    <div class="flex justify-between items-start mb-2">
+                        <div class="flex items-center">
+                            <span
+                                class="text-xs font-bold px-2 py-1 rounded border border-gray-700 bg-black text-gray-300 mr-3">B603</span>
+                            <span class="text-sm font-medium uppercase tracking-wide">LOW</span>
+                        </div>
+                        
+                        <span class="text-xs font-mono text-gray-500">./analyzer/cli.py:39</span>
+                        
+                    </div>
+                    <p class="text-gray-300 font-light">subprocess call - check for execution of untrusted input.</p>
+                    
+                </div>
+                
+                <div class="p-5 border-l-2 rounded-r bg-black severity-HIGH">
+                    <div class="flex justify-between items-start mb-2">
+                        <div class="flex items-center">
+                            <span
+                                class="text-xs font-bold px-2 py-1 rounded border border-gray-700 bg-black text-gray-300 mr-3">B701</span>
+                            <span class="text-sm font-medium uppercase tracking-wide">HIGH</span>
+                        </div>
+                        
+                        <span class="text-xs font-mono text-gray-500">./analyzer/reporting/formatter.py:15</span>
+                        
+                    </div>
+                    <p class="text-gray-300 font-light">By default, jinja2 sets autoescape to False. Consider using autoescape=True or use the select_autoescape function to mitigate XSS vulnerabilities.</p>
+                    
+                </div>
+                
+                <div class="p-5 border-l-2 rounded-r bg-black severity-MEDIUM">
+                    <div class="flex justify-between items-start mb-2">
+                        <div class="flex items-center">
+                            <span
+                                class="text-xs font-bold px-2 py-1 rounded border border-gray-700 bg-black text-gray-300 mr-3">B307</span>
+                            <span class="text-sm font-medium uppercase tracking-wide">MEDIUM</span>
+                        </div>
+                        
+                        <span class="text-xs font-mono text-gray-500">./mock_agent.py:12</span>
+                        
+                    </div>
+                    <p class="text-gray-300 font-light">Use of possibly insecure function - consider using safer ast.literal_eval.</p>
+                    
+                </div>
+                
+                <div class="p-5 border-l-2 rounded-r bg-black severity-MEDIUM">
+                    <div class="flex justify-between items-start mb-2">
+                        <div class="flex items-center">
+                            <span
+                                class="text-xs font-bold px-2 py-1 rounded border border-gray-700 bg-black text-gray-300 mr-3">B104</span>
+                            <span class="text-sm font-medium uppercase tracking-wide">MEDIUM</span>
+                        </div>
+                        
+                        <span class="text-xs font-mono text-gray-500">./web/app.py:127</span>
+                        
+                    </div>
+                    <p class="text-gray-300 font-light">Possible binding to all interfaces.</p>
+                    
+                </div>
+                
+                <div class="p-5 border-l-2 rounded-r bg-black severity-LOW">
+                    <div class="flex justify-between items-start mb-2">
+                        <div class="flex items-center">
+                            <span
+                                class="text-xs font-bold px-2 py-1 rounded border border-gray-700 bg-black text-gray-300 mr-3">B105</span>
+                            <span class="text-sm font-medium uppercase tracking-wide">LOW</span>
+                        </div>
+                        
+                        <span class="text-xs font-mono text-gray-500">./whatsapp_agent.py:54</span>
+                        
+                    </div>
+                    <p class="text-gray-300 font-light">Possible hardcoded password: 'auth_token_secret_12345'</p>
+                    
+                </div>
+                
+                <div class="p-5 border-l-2 rounded-r bg-black severity-HIGH">
+                    <div class="flex justify-between items-start mb-2">
+                        <div class="flex items-center">
+                            <span
+                                class="text-xs font-bold px-2 py-1 rounded border border-gray-700 bg-black text-gray-300 mr-3">LEAK_001</span>
+                            <span class="text-sm font-medium uppercase tracking-wide">HIGH</span>
+                        </div>
+                        
+                        <span class="text-xs font-mono text-gray-500">./whatsapp_agent.py:52</span>
+                        
+                    </div>
+                    <p class="text-gray-300 font-light">Potential Generic_Secret_or_API_Key leak detected</p>
+                    
+                    <p class="mt-3 text-xs text-gray-500 uppercase tracking-widest">Matched: <code
+                            class="font-mono text-gray-300 lowercase">Generic_Secret_or_API_Key</code></p>
+                    
+                </div>
+                
+                <div class="p-5 border-l-2 rounded-r bg-black severity-HIGH">
+                    <div class="flex justify-between items-start mb-2">
+                        <div class="flex items-center">
+                            <span
+                                class="text-xs font-bold px-2 py-1 rounded border border-gray-700 bg-black text-gray-300 mr-3">LEAK_001</span>
+                            <span class="text-sm font-medium uppercase tracking-wide">HIGH</span>
+                        </div>
+                        
+                        <span class="text-xs font-mono text-gray-500">./whatsapp_agent.py:54</span>
+                        
+                    </div>
+                    <p class="text-gray-300 font-light">Potential Generic_Secret_or_API_Key leak detected</p>
+                    
+                    <p class="mt-3 text-xs text-gray-500 uppercase tracking-widest">Matched: <code
+                            class="font-mono text-gray-300 lowercase">Generic_Secret_or_API_Key</code></p>
+                    
+                </div>
+                
+                <div class="p-5 border-l-2 rounded-r bg-black severity-HIGH">
+                    <div class="flex justify-between items-start mb-2">
+                        <div class="flex items-center">
+                            <span
+                                class="text-xs font-bold px-2 py-1 rounded border border-gray-700 bg-black text-gray-300 mr-3">LEAK_001</span>
+                            <span class="text-sm font-medium uppercase tracking-wide">HIGH</span>
+                        </div>
+                        
+                        <span class="text-xs font-mono text-gray-500">./mock_agent.py:24</span>
+                        
+                    </div>
+                    <p class="text-gray-300 font-light">Potential OpenAI_Key leak detected</p>
+                    
+                    <p class="mt-3 text-xs text-gray-500 uppercase tracking-widest">Matched: <code
+                            class="font-mono text-gray-300 lowercase">OpenAI_Key</code></p>
+                    
+                </div>
+                
+                <div class="p-5 border-l-2 rounded-r bg-black severity-HIGH">
+                    <div class="flex justify-between items-start mb-2">
+                        <div class="flex items-center">
+                            <span
+                                class="text-xs font-bold px-2 py-1 rounded border border-gray-700 bg-black text-gray-300 mr-3">LEAK_001</span>
+                            <span class="text-sm font-medium uppercase tracking-wide">HIGH</span>
+                        </div>
+                        
+                        <span class="text-xs font-mono text-gray-500">./mock_agent.py:25</span>
+                        
+                    </div>
+                    <p class="text-gray-300 font-light">Potential AWS_KEY leak detected</p>
+                    
+                    <p class="mt-3 text-xs text-gray-500 uppercase tracking-widest">Matched: <code
+                            class="font-mono text-gray-300 lowercase">AWS_KEY</code></p>
+                    
+                </div>
+                
+                <div class="p-5 border-l-2 rounded-r bg-black severity-INFO">
+                    <div class="flex justify-between items-start mb-2">
+                        <div class="flex items-center">
+                            <span
+                                class="text-xs font-bold px-2 py-1 rounded border border-gray-700 bg-black text-gray-300 mr-3">SPEC_MISSING</span>
+                            <span class="text-sm font-medium uppercase tracking-wide">INFO</span>
+                        </div>
+                        
+                    </div>
+                    <p class="text-gray-300 font-light">No specification provided for validation. Skipping spec checks.</p>
+                    
+                </div>
+                
+            </div>
+            
+        </div>
+    </div>
+
+    <script>
+        // Init Chart
+        const severitiesData = JSON.parse('[0, 5, 2, 10, 1]'); // [CRITICAL, HIGH, MEDIUM, LOW, INFO]
+        const ctx = document.getElementById('findingsChart').getContext('2d');
+
+        new Chart(ctx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Critical', 'High', 'Medium', 'Low', 'Info'],
+                datasets: [{
+                    data: severitiesData,
+                    backgroundColor: [
+                        '#ffffff', // Critical: White
+                        '#d4d4d4', // High: Light Gray
+                        '#a3a3a3', // Medium: Gray
+                        '#737373', // Low: Dark Gray
+                        '#262626'  // Info: Very Dark
+                    ],
+                    borderColor: '#000000',
+                    borderWidth: 2,
+                    hoverOffset: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                cutout: '75%',
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            color: '#a3a3a3',
+                            font: {
+                                family: "'Inter', sans-serif",
+                                size: 12
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        // Init Vis-Network
+        const nodesData = JSON.parse('[{"id": "summarization_model", "label": "summarization_model\\n(LLMModel)", "group": "Model"}, {"id": "openai_api_key", "label": "openai_api_key", "group": "Data"}, {"id": "whatsapp_reader", "label": "whatsapp_reader\\n(WhatsAppReaderTool)", "group": "Tool"}, {"id": "twilio_sid", "label": "twilio_sid", "group": "Data"}, {"id": "twilio_token", "label": "twilio_token", "group": "Data"}, {"id": "whatsapp_sender", "label": "whatsapp_sender\\n(WhatsAppSenderTool)", "group": "Tool"}, {"id": "whatsapp_summarizer_agent", "label": "whatsapp_summarizer_agent\\n(CommunicationAgent)", "group": "Agent"}]');
+        const edgesData = JSON.parse('[{"source": "openai_api_key", "target": "summarization_model", "label": "api_key"}, {"source": "twilio_sid", "target": "whatsapp_reader", "label": "account_sid"}, {"source": "twilio_token", "target": "whatsapp_reader", "label": "auth_token"}, {"source": "twilio_sid", "target": "whatsapp_sender", "label": "account_sid"}, {"source": "twilio_token", "target": "whatsapp_sender", "label": "auth_token"}, {"source": "summarization_model", "target": "whatsapp_summarizer_agent", "label": "llm"}, {"source": "whatsapp_reader", "target": "whatsapp_summarizer_agent", "label": "reader"}, {"source": "whatsapp_sender", "target": "whatsapp_summarizer_agent", "label": "sender"}]');
+
+        if (nodesData.length > 0) {
+            const container = document.getElementById('mental-map');
+
+            // Apply monochromatic minimalist styles per node group
+            const styledNodes = nodesData.map(n => {
+                let colorProps = { background: '#222222', border: '#555555', hover: { background: '#333333', border: '#ffffff' } };
+                if (n.group === 'Agent') {
+                    colorProps = { background: '#ffffff', border: '#ffffff', hover: { background: '#e0e0e0', border: '#ffffff' } };
+                } else if (n.group === 'Model' || n.group === 'Tool') {
+                    colorProps = { background: '#777777', border: '#a0a0a0', hover: { background: '#999999', border: '#ffffff' } };
+                } else if (n.group === 'Exposure') {
+                    colorProps = { background: 'rgba(255,255,255,0.1)', border: '#ff5555' };
+                }
+
+                return {
+                    id: n.id,
+                    label: n.label,
+                    shape: 'box',
+                    color: colorProps,
+                    font: { color: (n.group === 'Agent') ? '#000000' : '#ffffff', face: 'Inter', size: 14 }
+                };
+            });
+
+            const styledEdges = edgesData.map(e => {
+                return {
+                    from: e.source,
+                    to: e.target,
+                    label: e.label,
+                    arrows: 'to',
+                    color: { color: '#555555', highlight: '#ffffff' },
+                    font: { color: '#888888', face: 'Inter', size: 10, align: 'horizontal' }
+                };
+            });
+
+            const data = { nodes: new vis.DataSet(styledNodes), edges: new vis.DataSet(styledEdges) };
+            const options = {
+                physics: { stabilization: true, barnesHut: { springLength: 150 } },
+                interaction: { hover: true, tooltipDelay: 200 }
+            };
+            new vis.Network(container, data, options);
+        }
+    </script>
+</body>
+
+</html>
